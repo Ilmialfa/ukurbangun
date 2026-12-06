@@ -1,0 +1,29 @@
+(* Tata Bahasa Formal UKURBANGUN (.ukur) — EBNF ISO/IEC 14977 *)
+
+BuildingDocument = HeaderBlock , { RoomBlock | PlacementStmt | ConstraintStmt | WaterSourceStmt } , EOF ;
+
+HeaderBlock     = "BANGUNAN" , String , "{" , { HeaderProp } , "}" ;
+HeaderProp      = ( "tipe" | "dinding" | "tebal_dinding" | "tinggi_dinding" | "sudut_atap" | "skala" ) , ":" , ( String | Measure | Number ) ;
+
+RoomBlock       = "RUANG" , Ident , String , "{" , { RoomProp } , "}" ;
+RoomProp        = ( "lebar" | "panjang" ) , ":" , Measure
+                | "jenis" , ":" , Ident
+                | "titik_air" , ":" , ( "ya" | "tidak" )
+                | "pintu" , ":" , WallSide , Measure , [ Measure ]
+                | "jendela" , ":" , WallSide , Measure , [ Measure ] ;
+
+PlacementStmt   = "LETAK" , Ident , "DI" , "(" , Measure , "," , Measure , ")" ;
+ConstraintStmt  = Ident , RelOp , Ident ;
+WaterSourceStmt = "SUMBER_AIR" , "(" , Measure , "," , Measure , ")" ;
+
+RelOp           = "TIMUR" | "BARAT" | "UTARA" | "SELATAN"
+                | "SEJAJAR_ATAS" | "SEJAJAR_BAWAH"
+                | "SEJAJAR_KIRI" | "SEJAJAR_KANAN"
+                | "TERPUSAT_X" | "TERPUSAT_Y" ;
+
+WallSide        = "utara" | "selatan" | "timur" | "barat" ;
+Measure         = Number , [ "mm" | "cm" | "m" | "deg" ] ;
+String          = '"' , { CharacterExceptQuote } , '"' ;
+Ident           = Letter , { Letter | Digit | "_" | "-" } ;
+Number          = [ "-" ] , Digit , { Digit } , [ "." , Digit , { Digit } ] ;
+Comment         = "//" , { AnyChar } , Newline ;

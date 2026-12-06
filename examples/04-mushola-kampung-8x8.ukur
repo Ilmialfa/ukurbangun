@@ -1,0 +1,62 @@
+BANGUNAN "Mushola Kampung Al-Barokah 8x8m" {
+  tipe: "Rumah Ibadah"
+  dinding: "bata_merah"
+  tebal_dinding: 150mm
+  tinggi_dinding: 3600mm
+  sudut_atap: 35deg
+  skala: "1:100"
+}
+
+RUANG sholat "Ruang Sholat Utama" {
+  lebar: 6000mm
+  panjang: 6000mm
+  jenis: ibadah
+  pintu: timur 1400mm 2300mm
+  jendela: utara 1200mm 1000mm
+  jendela: utara 1200mm 3800mm
+  jendela: selatan 1200mm 2400mm
+}
+
+RUANG serambi "Serambi Jamaah" {
+  lebar: 2000mm
+  panjang: 6000mm
+  jenis: teras
+}
+
+RUANG wudhu "Tempat Wudhu" {
+  lebar: 4000mm
+  panjang: 2000mm
+  jenis: mandi
+  titik_air: ya
+  pintu: timur 900mm 550mm
+  jendela: selatan 1000mm 1400mm
+}
+
+RUANG gudang "Ruang Marbot & Sound" {
+  lebar: 2500mm
+  panjang: 2000mm
+  jenis: layanan
+  pintu: utara 800mm 850mm
+  jendela: selatan 600mm 950mm
+}
+
+RUANG toilet "Toilet Jamaah" {
+  lebar: 1500mm
+  panjang: 2000mm
+  jenis: mandi
+  titik_air: ya
+  pintu: utara 700mm 400mm
+  jendela: selatan 400mm 550mm
+}
+
+LETAK sholat DI (0, 0)
+serambi TIMUR sholat
+serambi SEJAJAR_ATAS sholat
+wudhu SELATAN sholat
+wudhu SEJAJAR_KIRI sholat
+gudang TIMUR wudhu
+gudang SEJAJAR_ATAS wudhu
+toilet TIMUR gudang
+toilet SEJAJAR_ATAS gudang
+
+SUMBER_AIR (2000mm, 8800mm)

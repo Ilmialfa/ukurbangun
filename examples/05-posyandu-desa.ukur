@@ -1,0 +1,53 @@
+BANGUNAN "Posyandu Melati Desa" {
+  tipe: "Fasilitas Kesehatan Desa"
+  dinding: "hebel"
+  tebal_dinding: 150mm
+  tinggi_dinding: 3200mm
+  sudut_atap: 30deg
+  skala: "1:100"
+}
+
+RUANG tunggu "Ruang Tunggu & Timbang" {
+  lebar: 6000mm
+  panjang: 3500mm
+  jenis: layanan
+  pintu: utara 1200mm 2400mm
+  jendela: utara 1200mm 600mm
+  jendela: utara 1200mm 4200mm
+}
+
+RUANG periksa "Ruang Periksa Bidan" {
+  lebar: 3000mm
+  panjang: 3500mm
+  jenis: layanan
+  titik_air: ya
+  pintu: utara 850mm 1800mm
+  jendela: selatan 1000mm 1000mm
+}
+
+RUANG konseling "Ruang Arsip & Gizi" {
+  lebar: 1500mm
+  panjang: 3500mm
+  jenis: layanan
+  pintu: utara 800mm 350mm
+  jendela: selatan 600mm 450mm
+}
+
+RUANG toilet "Toilet Umum" {
+  lebar: 1500mm
+  panjang: 3500mm
+  jenis: mandi
+  titik_air: ya
+  pintu: utara 700mm 400mm
+  jendela: selatan 400mm 550mm
+}
+
+LETAK tunggu DI (0, 0)
+periksa SELATAN tunggu
+periksa SEJAJAR_KIRI tunggu
+konseling TIMUR periksa
+konseling SEJAJAR_ATAS periksa
+toilet TIMUR konseling
+toilet SEJAJAR_ATAS konseling
+
+SUMBER_AIR (1500mm, 7800mm)

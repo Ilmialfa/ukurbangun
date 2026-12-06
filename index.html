@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKURBANGUN (.ukur) — Gambar Kerja Arsitektur &amp; Kalkulator SNI Rumah Rakyat</title>
+  <meta name="description" content="Bahasa deklaratif gambar kerja teknik milimeter bulat (int32 mm), pemeriksa pencahayaan SNI, jaringan pipa Steiner, ekspor .DXF R12, dan RAB material toko bangunan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="drafting-shell">
+    <header class="draft-header">
+      <div class="title-block-mini">
+        <h1 class="brand-name">UKURBANGUN <span class="brand-ext">(.ukur)</span></h1>
+        <p class="brand-sub">Gambar Kerja Berskala 1:100 &bull; Milimeter Bulat &bull; Daftar Material SNI</p>
+      </div>
+
+      <div class="header-controls">
+        <select id="preset-select" aria-label="Pilih rancangan bangunan"></select>
+        <select id="wall-material-select" aria-label="Pilih material dinding">
+          <option value="hebel">Dinding: Bata Ringan Hebel</option>
+          <option value="bata_merah">Dinding: Bata Merah</option>
+        </select>
+        <button id="btn-export-dxf" type="button" class="btn-outline">Unduh .DXF</button>
+        <button id="btn-print-sheet" type="button" class="btn-ink">Cetak A4 (1:100)</button>
+      </div>
+    </header>
+
+    <main class="draft-main">
+      <section class="sheet-stage" aria-label="Lembar Gambar Kerja Arsitektur">
+        <div class="stage-bar">
+          <div class="toggle-group">
+            <label class="check-label">
+              <input type="checkbox" id="chk-plumbing" checked />
+              <span>Jalur Pipa Steiner (Air Bersih &amp; Kotor)</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="chk-sni" checked />
+              <span>Penanda Audit SNI Cahaya</span>
+            </label>
+          </div>
+          <span id="sheet-meta-note" class="sheet-meta-note"></span>
+        </div>
+
+        <div id="blueprint-host" class="blueprint-host"></div>
+
+        <div id="readout-strip" class="readout-strip" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="spec-drawer" aria-label="Daftar Belanja SNI dan Kode .ukur">
+        <nav class="spec-tabs" role="tablist" aria-label="Bagian dokumen teknis">
+          <button type="button" class="spec-tab active" data-tab="rab" role="tab" aria-selected="true">Daftar Belanja SNI (RAB)</button>
+          <button type="button" class="spec-tab" data-tab="kode" role="tab" aria-selected="false">Kode .ukur &amp; .DXF R12</button>
+          <button type="button" class="spec-tab" data-tab="audit" role="tab" aria-selected="false">Audit SNI, Pipa &amp; CLI</button>
+        </nav>
+
+        <div id="spec-panel" class="spec-panel"></div>
+      </section>
+    </main>
+
+    <footer class="draft-footer">
+      <span>UKURBANGUN &mdash; Kertas Kalkir &amp; Rapidograph ISO (0.18 / 0.35 / 0.70 mm) &bull; Dijalankan luring di peramban</span>
+      <span id="footer-dim" class="mono"></span>
+    </footer>
+  </div>
+
+  <section id="print-only-blueprint" aria-hidden="true"></section>
+
+  <script type="module" src="/src/web/main.ts"></script>
+</body>
+</html>

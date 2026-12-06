@@ -1,0 +1,39 @@
+BANGUNAN "Renovasi Kamar Kos + KM Dalam" {
+  tipe: "Hunian Kos"
+  dinding: "bata_merah"
+  tebal_dinding: 150mm
+  tinggi_dinding: 3000mm
+  sudut_atap: 25deg
+  skala: "1:100"
+}
+
+RUANG km "Kamar Mandi Dalam" {
+  lebar: 1500mm
+  panjang: 1500mm
+  jenis: mandi
+  titik_air: ya
+  pintu: selatan 700mm 400mm
+  jendela: utara 400mm 550mm
+}
+
+RUANG teras "Teras Selasar" {
+  lebar: 1500mm
+  panjang: 1500mm
+  jenis: teras
+}
+
+RUANG kamar "Kamar Tidur Kos" {
+  lebar: 3000mm
+  panjang: 3500mm
+  jenis: tidur
+  pintu: utara 800mm 1800mm
+  jendela: selatan 1200mm 900mm
+}
+
+LETAK km DI (0, 0)
+teras TIMUR km
+teras SEJAJAR_ATAS km
+kamar SELATAN km
+kamar SEJAJAR_KIRI km
+
+SUMBER_AIR (750mm, -600mm)

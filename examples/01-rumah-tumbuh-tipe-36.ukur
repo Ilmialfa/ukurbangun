@@ -1,0 +1,70 @@
+BANGUNAN "Rumah Tumbuh Tipe 36" {
+  tipe: "Rumah Tinggal Swakelola"
+  dinding: "hebel"
+  tebal_dinding: 150mm
+  tinggi_dinding: 3200mm
+  sudut_atap: 30deg
+  skala: "1:100"
+}
+
+RUANG teras "Teras Depan" {
+  lebar: 3000mm
+  panjang: 1500mm
+  jenis: teras
+}
+
+RUANG tamu "Ruang Tamu & Keluarga" {
+  lebar: 3000mm
+  panjang: 3000mm
+  jenis: tamu
+  pintu: utara 900mm 400mm
+  jendela: utara 1000mm 1600mm
+}
+
+RUANG dapur "Dapur Bersih" {
+  lebar: 1800mm
+  panjang: 1500mm
+  jenis: dapur
+  titik_air: ya
+  pintu: utara 800mm 300mm
+  jendela: selatan 700mm 500mm
+}
+
+RUANG km "Kamar Mandi" {
+  lebar: 1200mm
+  panjang: 1500mm
+  jenis: mandi
+  titik_air: ya
+  pintu: barat 700mm 350mm
+  jendela: selatan 400mm 400mm
+}
+
+RUANG tidur1 "Kamar Tidur Utama" {
+  lebar: 3000mm
+  panjang: 3000mm
+  jenis: tidur
+  pintu: barat 800mm 1800mm
+  jendela: utara 1200mm 900mm
+}
+
+RUANG tidur2 "Kamar Tidur Anak" {
+  lebar: 3000mm
+  panjang: 3000mm
+  jenis: tidur
+  pintu: barat 800mm 400mm
+  jendela: selatan 1200mm 900mm
+}
+
+LETAK teras DI (0, 0)
+tamu SELATAN teras
+tamu SEJAJAR_KIRI teras
+dapur SELATAN tamu
+dapur SEJAJAR_KIRI tamu
+km TIMUR dapur
+km SEJAJAR_ATAS dapur
+tidur1 TIMUR teras
+tidur1 SEJAJAR_ATAS teras
+tidur2 SELATAN tidur1
+tidur2 SEJAJAR_KIRI tidur1
+
+SUMBER_AIR (1500mm, 6600mm)

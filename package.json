@@ -1,0 +1,43 @@
+{
+  "name": "ukurbangun",
+  "version": "1.0.0",
+  "description": "Bahasa gambar kerja arsitektur deklaratif berskala milimeter bulat, pemeriksa SNI rumah sehat, jaringan pipa Steiner, ekspor AutoCAD .DXF R12, dan penghitung material bangunan rakyat (.ukur).",
+  "type": "module",
+  "license": "MIT",
+  "author": "M. Ilmi Alfaridzi (@Ilmialfa)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ilmialfa/ukurbangun.git"
+  },
+  "bin": {
+    "ukur": "./bin/ukur.mjs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:core": "tsc -p tsconfig.cli.json",
+    "build:web": "vite build",
+    "build": "npm run build:core && npm run build:web",
+    "test": "npm run build:core && tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "ukur": "node ./bin/ukur.mjs"
+  },
+  "keywords": [
+    "cad",
+    "architecture",
+    "constraint-solver",
+    "dxf",
+    "construction",
+    "sni",
+    "rab",
+    "indonesia",
+    "typescript"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

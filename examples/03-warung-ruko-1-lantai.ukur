@@ -1,0 +1,53 @@
+BANGUNAN "Warung & Kios Ruko 1 Lantai" {
+  tipe: "Usaha Kecil"
+  dinding: "hebel"
+  tebal_dinding: 150mm
+  tinggi_dinding: 3400mm
+  sudut_atap: 20deg
+  skala: "1:100"
+}
+
+RUANG jualan "Ruang Jualan / Etalase" {
+  lebar: 4000mm
+  panjang: 4500mm
+  jenis: usaha
+  pintu: utara 1200mm 1400mm
+  jendela: utara 1000mm 200mm
+  jendela: barat 1000mm 1600mm
+}
+
+RUANG gudang "Gudang Stok Barang" {
+  lebar: 2500mm
+  panjang: 3500mm
+  jenis: usaha
+  pintu: utara 800mm 800mm
+  jendela: barat 800mm 1200mm
+}
+
+RUANG dapur "Dapur Seduh" {
+  lebar: 1500mm
+  panjang: 2000mm
+  jenis: dapur
+  titik_air: ya
+  pintu: utara 800mm 350mm
+  jendela: timur 600mm 700mm
+}
+
+RUANG toilet "Toilet Pelanggan" {
+  lebar: 1500mm
+  panjang: 1500mm
+  jenis: mandi
+  titik_air: ya
+  pintu: barat 700mm 400mm
+  jendela: timur 400mm 500mm
+}
+
+LETAK jualan DI (0, 0)
+gudang SELATAN jualan
+gudang SEJAJAR_KIRI jualan
+dapur TIMUR gudang
+dapur SEJAJAR_ATAS gudang
+toilet SELATAN dapur
+toilet SEJAJAR_KIRI dapur
+
+SUMBER_AIR (4600mm, 6200mm)
